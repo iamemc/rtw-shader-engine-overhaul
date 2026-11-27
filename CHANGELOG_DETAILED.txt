@@ -3,6 +3,62 @@ Detailed changelog: every change, newest release first.
 The short list of major changes is in CHANGELOG.md.
 
 ============================================================
+0.0.6 (2026-11-27)
+============================================================
+
+ADDED
+
+  Fog and light shafts
+  - Terrain and buildings now shade the height fog and the cloud light shafts: dark lanes behind ridges, walls and towers, and shaded valley air at sunrise and sunset.
+
+  Fire
+  - A torch-bearer who dies can, rarely, light the grass or a tree where he falls (about 1 in 7).
+  - Burnt trees and grass keep a thin smoke for minutes after the fire.
+
+  Soldiers and mounts
+  - Wounded soldiers and horses who keep moving leave small blood drips at their feet.
+  - When a soldier's snow slides off, a few clumps of it fall from his shoulders (Units, "Snow clumps fall off their shoulders").
+  - Soldiers standing by a fire, or where it melted the snow, lose their snow and get wetter (Units, "Fire melts soldiers' snow").
+
+  Overlay
+  - Holding a key (Pause/Break by default, set on the core settings page) switches the add-on off so you can compare with the game's own picture; releasing it puts everything back exactly as it was, and Shift with a feature row focused turns off only that feature.
+  - The TrueSky panel has a sun readout: the game's key light against trueSKY's sun and moon, with angles and elevations.
+
+CHANGED
+
+- The shipped settings now start from the tuned values of the developer's own game (46 settings).
+- The linear light sum is on by default again.
+- A building's relief fades in over a second instead of popping in.
+- The master tab shows the tree impostor and far field switches it also runs.
+
+PERFORMANCE
+
+- Far tree shadows in the sun's two farthest shadow cascades are drawn as flat cards, about 40 % cheaper per pixel there; far crowns keep their outline but lose some self-shade (Tree impostors, far tree shadows as cards).
+- Far tree shadows are about a third cheaper: each far tree's shadow uses one baked view instead of three (Tree impostors, "Far tree shadows: one baked view"); the trees you see are unchanged.
+- Cloud shadows on the ground beyond the near map read the far map instead of marching every cloud layer per pixel, with a blend band so no seam shows; shadows there have softer edges.
+- Torch shadows skip their height-field ray and soldier capsules once the screen ray has fully shadowed a point, the same shadow.
+- The mounts' and skin's light is made only in the screen tiles around soldiers and mounts; a unit's first frames in a new tile can differ slightly.
+- The leaf, grass, mount and skin passes run as one dispatch when mounts and skin are both on, the same picture.
+- Torch and fire shadows spend less GPU time on trees: the vegetation layer no longer clears the slots no tree reaches, with no picture change.
+- On moonless nights the far sun shadows the darkness hides are no longer drawn, the same picture for several ms less (Lighting and shadows, "Skip far sun shadows on moonless nights").
+- In dry battles the building shaders leave out their snow and wetness code, about a quarter shorter.
+- When the sun is behind thick cloud, trees or buildings, its lens flare is no longer drawn, saving its cost with no visible change.
+- The tree impostors' bookkeeping does less work each frame when nothing changed.
+- The Performance tab shows the torch shadows' stages as their own rows (screen rays, height-field rays, extras, capsules, still and vegetation maps).
+- The Performance panel's Measure features button times what each shader feature costs, one at a time.
+- The Performance panel's Bisect button finds which tab and which feature cost the most, one at a time, and also measures the screen lighting passes together.
+- The diagnostic dump lists the game's draws that no family covers, with their GPU time.
+
+FIXED
+
+- Sunsets and coloured moonlight keep their colour in sunlit areas instead of turning paler.
+- Melted snow on buildings' roofs no longer stands up above the bare roof.
+- The insect atlas, the fighting decals and the siege craters load again: they were stored packed and the add-on refused them.
+- Arrows and javelins no longer leave ground marks; boulders' craters and fiery rocks' burnt marks stay.
+- When one of the add-on's features fails, ReShade.log says once why, under the feature's panel name.
+- When the add-on cannot create one of its graphics objects, ReShade.log names it once with the reason, and the environment lighting table's fix stays off with its reason shown instead of failing silently.
+
+============================================================
 0.0.5 (2026-11-25)
 ============================================================
 

@@ -8,6 +8,46 @@ The add-on is in alpha: expect bugs, crashes and look changes between releases.
 Versions follow `0.0.N` while the add-on is this unstable: every release, fixes or features, adds 1 to N.
 Later stages: `0.1.0` when the alpha is stable enough, `1.0.0-beta.1` for the beta, `1.0.0` for the first stable release.
 
+## 0.0.6 (2026-11-27)
+
+### Added
+
+#### Fog and light shafts
+
+- Terrain and buildings shade the height fog and the cloud light shafts: dark lanes behind ridges, walls and towers, and shaded valley air at sunrise and sunset.
+
+#### Fire
+
+- A torch-bearer who dies can, rarely, light the grass or a tree where he falls.
+- Burnt trees and grass keep a thin smoke for minutes after the fire.
+
+#### Soldiers and mounts
+
+- Wounded soldiers and horses who keep moving leave small blood drips at their feet.
+- A few clumps of snow fall from a soldier's shoulders when his snow slides off, and soldiers by a fire lose their snow and get wetter.
+
+#### Overlay
+
+- Hold Pause/Break to switch the add-on off and compare with the game's own picture; release it and everything returns exactly as it was.
+- A sun readout on the TrueSky panel compares the game's sun with trueSKY's sun and moon.
+
+### Changed
+
+- The shipped settings start from the developer's tuned values, and the linear light sum is on by default.
+
+### Performance
+
+- Far tree shadows are cheaper twice over: one baked view per tree, and flat cards in the two farthest sun shadow cascades (far crowns keep their outline but lose some self-shade).
+- Cloud shadows beyond the near map read the far map, torch shadows skip rays behind a full shadow, and the mounts' and skin's light is made only around soldiers and mounts.
+- Torch and fire shadows spend less GPU time on trees, and the far sun shadows and the lens flare that cannot be seen are no longer drawn.
+- The Performance panel's Measure features and Bisect buttons find which feature costs the most.
+
+### Fixed
+
+- Sunsets and coloured moonlight keep their colour in sunlit areas.
+- Insects, fighting decals and siege craters load again, and arrows and javelins no longer leave ground marks.
+- Melted snow on roofs no longer stands up above the bare roof.
+
 ## 0.0.5 (2026-11-25)
 
 ### Added
