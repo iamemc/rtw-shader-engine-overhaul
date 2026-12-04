@@ -51,7 +51,7 @@ Release candidates (`1.0.0.0-rc.1`, ...) and the stable `1.0.0.0` start only whe
 
 - Bounced light bounces again off walls and floors, and fires and torches light their surroundings even off screen.
 - Trees, grass and capes always sway in the natural gusting wind, and embers, snow, flames, smoke and rain on the lens follow it too (the Natural wind checkbox and the old rocking sliders are gone).
-- Rain on the lens looks out of focus, is wiped by camera motion and is drawn after the upscale so Turbo does not smear it.
+- Rain on the lens is wiped by camera motion and is drawn after the upscale, so Turbo does not smear it.
 - Cloud shadows are physical: their depth follows the cloud's thickness, their edges soften with the sun's height, and the ambient light under cloud comes from the sky's own light, on the land, the water, far trees and the fog.
 - The sun in the fog follows the terrain's and the clouds' own shade, so fog and light shafts dim under cloud cover.
 - Hills and buildings always hide the sun at a low sun, and the fog's terrain shade is always on (their checkboxes are gone).
