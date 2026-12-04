@@ -5,8 +5,72 @@ Every change, small ones included, is in `CHANGELOG_DETAILED.txt` next to this f
 Every feature can be switched on and off live from the in-game overlay (Home key, then the RIS window).
 
 The add-on is in alpha: expect bugs, crashes and look changes between releases.
-Versions follow `0.0.N` while the add-on is this unstable: every release, fixes or features, adds 1 to N.
-Later stages: `0.1.0` when the alpha is stable enough, `1.0.0-beta.1` for the beta, `1.0.0` for the first stable release.
+Versions are written `A.B.C.D-stage`.
+While the add-on is experimental the version is `0.0.C.D-alpha`.
+C goes up by 1 (and D returns to 0) when a release has any Added or Changed entry.
+Only D goes up when a release has only Fixed or Performance entries.
+Later stages, only when the developer says so: `0.1.0.0-beta.1` for the beta, `1.0.0.0-rc.1` for a release candidate, `1.0.0.0` with no label for the stable release.
+
+## 0.0.7.0-alpha (2026-12-04)
+
+### Added
+
+#### Lighting and shadows
+
+- Armour and metal reflect the live sky, fog and clouds.
+- At night the clouds shadow the ground along the moon's direction, and the moon lights the night fog and haze faintly.
+- Distant trees and billboards get the same ambient light as the trees near you, so far forests no longer look flat.
+- In clear air the sky's own haze also shades: faint beams through trees and shadows behind hills show with no fog.
+
+#### Fog and light shafts
+
+- The air near the camera can be a real lit volume of fog, with sun and moon light shafts shadowed by units, buildings, trees, terrain and clouds (Fog and shafts, "Volumetric fog (near air)").
+- Torches, fires and burning grass light the fog, and burning smoke shades the sun and the beams behind it.
+- Forest air thickens the air between trunks, and finer light beams show the units and buildings near the camera.
+- The sky's far haze and the near haze meet without a seam.
+
+#### Water
+
+- Reflections in the water fade into the fog like the land does, so a far hill mirrored in a lake is hazier than a near one.
+- Torches and fires light the water.
+- The water and the game's particles take the same ambient light as the trees.
+
+#### Soldiers and mounts
+
+- A soldier or horse that dies throws a blood spray at his feet and flings dark red droplets (Blood, "Sprays and Droplets").
+- The ambient light inside a tight block of soldiers is darker (Formation ambient).
+
+#### Image
+
+- The exposure follows the real light of the sun, moon, twilight and clouds, so a fire or the sun disc in frame no longer pumps the brightness, and a local exposure lifts dark places and eases bright ones.
+
+### Changed
+
+- Bounced light bounces again off walls and floors, and fires and torches light their surroundings even off screen.
+- Trees, grass and capes always sway in the natural gusting wind, and embers, snow, flames, smoke and rain on the lens follow it too (the Natural wind checkbox and the old rocking sliders are gone).
+- Rain on the lens looks out of focus, is wiped by camera motion and is drawn after the upscale so Turbo does not smear it.
+- Cloud shadows are physical: their depth follows the cloud's thickness, their edges soften with the sun's height, and the ambient light under cloud comes from the sky's own light, on the land, the water, far trees and the fog.
+- The sun in the fog follows the terrain's and the clouds' own shade, so fog and light shafts dim under cloud cover.
+- Hills and buildings always hide the sun at a low sun, and the fog's terrain shade is always on (their checkboxes are gone).
+- Smoke, dust, mist, arrow trails, embers and sparks take their fog and light from the fog volume.
+- Bloom adds its glow on top of the image, so bright things glow and the rest keeps its contrast.
+- The night colour shift starts at 0.15, and the sky light layer ships on.
+- Pause/Break now toggles the hold-to-compare view: press to compare, press again to end.
+- Panel tooltips are shorter, and the panel search jumps to every control and debug view.
+
+### Performance
+
+- The fog's world cache fills over several frames, so a camera cut or the start of a battle shows no spike.
+- The far fog is cheaper, and a busy camp no longer stalls the frame on torch shadows.
+- Torch light and the water reflection cube are cheaper.
+
+### Fixed
+
+- Panning the camera shows less fog shimmer, and the fog no longer leaves a painted smear or a halo round thin poles and the edges of walls and trees.
+- Beam detail no longer shows speckle on foliage or dark blobs round torches, and the clear-air haze no longer paints a black disc round a high sun.
+- Marching soldiers no longer make the floor round them flicker in the bounce light.
+- The lens flare follows the one main light, and sunsets keep their colour whether the fog is on or off.
+- The rainbow keeps its contrast against the ground.
 
 ## 0.0.6 (2026-11-27)
 

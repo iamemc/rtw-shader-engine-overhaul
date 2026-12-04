@@ -1,0 +1,6 @@
+# Keep these out of GitHub's automatic "Source code" archives on each release.
+README.md export-ignore
+CHANGELOG*.md export-ignore
+CHANGELOG*.txt export-ignore
+.github export-ignore
+.gitattributes export-ignore

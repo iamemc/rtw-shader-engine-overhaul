@@ -1,0 +1,63 @@
+# One GitHub release per push to main.
+# The version and the release notes come from the newest "## <version> (<date>)" section of CHANGELOG.md.
+# The download holds the add-on files only: README, the changelogs and the repo's own files stay out.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read the newest changelog section
+        id: notes
+        run: |
+          set -euo pipefail
+          tr -d '\r' < CHANGELOG.md > changelog.lf
+          # versions: A.B.C.D with an optional stage label: -alpha, -beta.N, -rc.N (none = stable)
+          heading=$(grep -m1 -E '^## [0-9]+(\.[0-9]+){2,3}' changelog.lf || true)
+          if [ -z "$heading" ]; then
+            echo "::error::CHANGELOG.md has no '## <version> (<date>)' heading"; exit 1
+          fi
+          version=$(echo "$heading" | sed -E 's/^## ([^ ]+).*/\1/')
+          if ! echo "$version" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?(-(alpha(\.[0-9]+)?|beta\.[0-9]+|rc\.[0-9]+))?$'; then
+            echo "::error::'$version' is not A.B.C.D[-alpha|-beta.N|-rc.N]"; exit 1
+          fi
+          case "$version" in *-*) echo "prerelease=--prerelease" >> "$GITHUB_OUTPUT" ;; *) echo "prerelease=" >> "$GITHUB_OUTPUT" ;; esac
+          # the section: from the newest heading up to the next "## " heading
+          awk -v h="$heading" '$0==h {on=1; next} on && /^## / {exit} on {print}' changelog.lf > notes.md
+          if git ls-remote --exit-code --tags origin "refs/tags/v$version" >/dev/null; then
+            echo "::error::v$version is already released. Add a new '## <next version> (<date>)' section at the top of CHANGELOG.md for this push."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check the files a release must hold
+        run: |
+          set -euo pipefail
+          for f in dxgi.dll ReShade_LICENSE.txt ris.addon64 ris_battlemap.ini ris_engine.ini ris_truesky.ini ris_panel.ini ris_battlemap; do
+            [ -e "$f" ] || { echo "::error::$f is missing from the repo"; exit 1; }
+          done
+
+      - name: Build the zip
+        run: |
+          set -euo pipefail
+          name="RIS_graphics_${{ steps.notes.outputs.version }}.zip"
+          zip -r -q "$name" . \
+            -x '.git/*' '.github/*' '.gitattributes' '.gitignore' \
+               'README.md' 'CHANGELOG*' 'notes.md' 'changelog.lf' "$name"
+          unzip -l "$name" | tail -n 3
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.notes.outputs.version }}"
+          gh release create "v$v" "RIS_graphics_$v.zip" --title "$v" --notes-file notes.md --target "$GITHUB_SHA" ${{ steps.notes.outputs.prerelease }}

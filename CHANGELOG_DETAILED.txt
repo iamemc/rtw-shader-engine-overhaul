@@ -3,6 +3,89 @@ Detailed changelog: every change, newest release first.
 The short list of major changes is in CHANGELOG.md.
 
 ============================================================
+0.0.7.0-alpha (2026-12-04)
+============================================================
+
+ADDED
+
+  Lighting and shadows
+  - Armour and metal reflect the live fogged, cloudy sky: the reflection is rebaked only when the sky changes, rough mips follow every face, lightning flashes are never baked in, and a calm sky costs nothing.
+  - At night the clouds shadow the ground along the moon's direction, as strongly as the moon is bright, fading in smoothly at moonrise and moonset; with neither sun nor moon up there is no cloud shadow ("Moon cloud shadows" and "Moon reference").
+  - Distant trees and billboards get the same ambient light as the trees near you (sky colour from every direction, sky visibility, bounce from lit ground and walls), so far forests no longer look flat (Shared lighting, "Bounce lighting on far trees").
+  - The moon lights the night fog and haze faintly, with a halo in mist, while it is the main light; nothing at a moonless dusk or with the moon set (Fog, "Moon in the fog" and "Moon strength").
+  - In clear air the sky's own haze also shades: faint beams through trees and the shadow behind hills and buildings show with no fog (Fog and shafts, "Clear-air aerosol" and its strength).
+
+  Fog and light shafts
+  - The air near the camera can be a real lit volume of fog: sun and moon light shafts through it, shadowed by units, buildings, trees, terrain and clouds, with the far fog beyond its range as before (Fog and shafts, "Volumetric fog (near air)", tiers Low 600 m, Balanced 1 km, High 1.5 km); the older shaft passes stand down while it draws.
+  - Torches, fires and burning grass light the fog volume: a glow around each flame and a lit haze near it, shadowed by the flame's own shadow map where it has one (Fog and shafts, "Local lights in the air" and its strength).
+  - Near the camera the fog volume shows the air under trees and finer light beams: forest air thickens the air between trunks, and beam detail shades beams with the units and buildings in the first 60 m (Fog and shafts, forest air density under Advanced, "Beam detail").
+  - Burning smoke now shades: the sun dims under and behind a smoke column, and beams and fog behind it darken (Fog and shafts, smoke strength under Advanced).
+  - The fog volume carries the sky's own haze out to its range and the sky's aerial perspective starts there, so the near haze and the far haze meet without a seam (Fog and shafts, "Near haze").
+
+  Water
+  - Reflections in the water fade into the fog like the land does: a far hill or tree mirrored in a lake takes the fog between the water and itself, so distant reflections are hazier than near ones; this holds with Physical water and with the game's own water shading.
+  - Torches and fires light the water: each patch of water takes the light of the strongest flames near it, with no seams between patches (Water, "Local lights").
+  - The water and the game's particles (smoke, dust, fire glow) take the same ambient light as the mesh trees: sky colour, sky visibility and bounce light (Lighting tab, Ambient and indirect, "Bounce lighting on water and particles").
+
+  Soldiers and mounts
+  - A soldier or horse that dies throws a blood spray at his feet and flings dark red droplets that land within a second; every soldier gets his own spatter (Blood, "Sprays and Droplets").
+  - The ambient light inside a tight block of soldiers is darker, full from 70 m and out by 315 m (Formation ambient).
+
+  Image
+  - The exposure follows the real light of the sun, moon, twilight and clouds, so a fire or the sun disc in frame no longer pumps the brightness; the night shift follows the same light level; and a local exposure lifts dark places and eases bright ones without touching an evenly lit scene (Post processing, "Exposure from the light level", "Night shift follows the light level", "Local exposure" and its strength).
+
+CHANGED
+
+- Bounced light bounces again off walls and floors, fires and torches light their surroundings even off screen, and mounts, skin, leaves and grass go dark behind ridges beyond the shadow cascades like the rest of the sun.
+- Trees, grass and capes always sway in the natural gusting wind, and embers, snow, flames, smoke and rain on the lens follow the same wind (the Natural wind checkbox and the old rocking sliders are gone).
+- Rain on the lens looks out of focus, is wiped by camera motion, streaks against it, is measured over the real terrain, and is drawn after the upscale so Turbo does not smear it.
+- Cloud shadows are physical: the shade depth follows the cloud's slanted thickness, edges soften by the sun's height, and the ambient light under cloud comes from the sky's own light.
+- Under clouds the ambient light also dims on ground, buildings, units, trees, distant trees and billboards, ground decals, insects and the fog's lit particles; the water's sky light dims under clouds only, not under building and tree shadows (Cloud shadows, "Cloud sky factor").
+- The sun in the fog volume follows the clouds' own shade, so fog and light shafts dim under cloud cover and building and tree shade no longer dim the fog's sun, with no night exception.
+- Hills and buildings always hide the sun at a low sun, the fog's terrain shade is always on, and the cloud sky factor is always on (their checkboxes and ini keys are gone).
+- With the fog volume off or failed the game's own fog shows and the add-on draws none, and particles are fogged only through the volume.
+- Smoke, dust, mist, arrow trails, embers and sparks take their fog and light from the fog volume, so they match the air around them.
+- The History weight slider is gone from Fog and shafts: the fog history is always on and the camera chooses its length.
+- The rebuilt sky composite (Fog and shafts, "Rebuilt composite") is on by default.
+- The shade the clear-air aerosol adds takes the sky's own haze colour from trueSKY.
+- With RR Turbo the fog and the foliage follow its camera jitter, so the picture holds still instead of shimmering.
+- Bloom adds its glow on top of the image instead of blending toward the blur, so bright things glow and the rest of the picture keeps its contrast (Bloom, Strength).
+- The night colour shift (Purkinje) follows the adapted brightness alone, with no night gate, and starts at 0.15.
+- The cloud shadows' night strength is one step on the one night line, not a fade over a few degrees below the horizon.
+- The sky light layer ("Sky layer", Lighting) ships on, so the sky's ambient light is part of the look by default.
+- The shipped defaults follow the developer's own settings (local exposure strength 0.25, energy compensation off, the height fog forced at 5049 m / 48 m).
+- Pause/Break now toggles the hold-to-compare view (press to compare, press again to end), because the keyboard sends press and release together and it could never be held; other keys still hold.
+- Panel tooltips are shorter and say what each control does; the panel search matches only labels, headings, ini keys and values, jumps to every control and debug view, ends on the right page, closes the folds it opened and outlines only the first match.
+
+PERFORMANCE
+
+- The fog's world cache fills over several frames after a camera cut and at battle start, with no spike, and the fog volume reads it so panning flickers less.
+- The far fog (beyond the fog volume's range) is cheaper: one half-size pass works out the far fog and the apply no longer marches.
+- A busy camp no longer stalls the frame on torch shadows: over a time budget the farthest and dimmest torches fade out their shadows first, then at most half of them their light, with no ring of unshadowed light behind walls (Torches, torch shadow budget).
+- Torch light is cheaper: each light's colour and strength are made once instead of per pixel, with no change to the picture beyond float rounding.
+- The water reflection cube refreshes all six faces only while water is on screen, and one face a frame otherwise.
+
+FIXED
+
+- Panning the camera shows less fog shimmer.
+- The fog volume no longer leaves a painted smear while the camera moves, and the fog a few hundred metres away no longer flickers or looks blocky: a still camera settles to a steady fog and a moving one follows the scene.
+- The fog volume no longer leaves a bright or dark halo around thin poles, wires and the edges of walls and trees against far ground or sky (Fog and shafts, "Fog on edges per sample").
+- The sun in the fog follows the terrain's own sun shadow everywhere, so hills and trees shade the fog's sun correctly.
+- The cloud shade the fog reads no longer darkens air above the cloud layer, never uses a stale texel past its reach, and with two cloud layers shares the column by their thickness.
+- Beam detail no longer shows salt and pepper speckle on foliage, nor dark blue blobs round torches.
+- The clear-air aerosol no longer paints a black disc in a deep-blue ring around a high sun, and the shade it adds can never turn the air black (Fog and shafts, "Clear-air aerosol").
+- The torch glow in the fog no longer shows through a soldier or building standing in front of the torch.
+- The rebuilt sky composite and Near haze now work with the Engine's sky noise fix, and the composite no longer loses its shader after the first battle frame.
+- Soldiers marching in close order while the camera pans no longer make the floor around them flicker in the bounce light.
+- Torch light on far billboard trees is no longer dimmed by the ambient occlusion, so clouds never dim torches.
+- The lens flare follows the one main light: the moon flare shows whenever the moon is the main light, and at a moonless dusk or with neither body up there is no flare.
+- Sunsets and sunrises keep the same sun colour whether the height fog and the light shafts are on or off.
+- The add-on keeps the last valid weather when a read fails for a frame, so features no longer disagree about night, pause or weather.
+- The rainbow keeps its contrast against the ground, and its brightness fades back to normal at a low sun.
+- Depth of field no longer fills the log with two state lines every frame.
+- The Performance tab reads 0 ms for a pass skipped for 60 frames, so the night dump no longer shows daytime shafts and atlas costs.
+
+============================================================
 0.0.6 (2026-11-27)
 ============================================================
 
