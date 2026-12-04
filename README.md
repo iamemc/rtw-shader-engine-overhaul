@@ -162,24 +162,39 @@ These options are disabled by default and can be enabled individually.
 ## Requirements
 
 - Total War: ROME REMASTERED (DirectX 11).
-- ReShade 6.8 or later, the build **with full add-on support**, installed for `Total War ROME REMASTERED.exe` with the DirectX 10/11/12 API.
+- Nothing else: the download includes ReShade's `dxgi.dll` (ReShade 6.8, the official build with full add-on support), so you don't need to install ReShade first.
 
 ## Install
 
-1. Install ReShade as above, if it isn't installed yet.
-2. Copy these into the game folder, next to ReShade's `dxgi.dll`:
-   - `ris.addon64`
-   - `ris_battlemap.ini`, `ris_engine.ini`, `ris_truesky.ini` and `ris_panel.ini`
-   - the `ris_battlemap` folder (decals, impostors, insects and thunder sounds)
-3. If you used an earlier version, delete `ris_truesky.addon64`, `ris_battlemap.addon64` and `ris_engine.addon64` from the game folder.
-   Your existing `.ini` files can stay; new settings are added to them with their default values.
+1. Download the newest `RIS_graphics_<version>.zip` from the Releases page.
+2. Find the game folder, the one that holds `Total War ROME REMASTERED.exe`.
+   On Steam: right-click the game, Manage, Browse local files.
+3. Check whether ReShade is already there, then copy the zip's contents into the game folder:
+
+   | In the game folder now | What to do |
+   |---|---|
+   | No ReShade | Copy everything. |
+   | ReShade as `dxgi.dll` | Copy everything and replace `dxgi.dll`. Your ReShade presets and effects keep working. |
+   | ReShade under another name (`d3d11.dll`, `dinput8.dll`, a ReShade manager) | Copy everything except `dxgi.dll`. Your ReShade must be 6.8 or later and the build with full add-on support, or the add-on does not load. |
+
+4. If Windows asks to replace the `ris_*.ini` files from an earlier version, keep your own: they hold your settings, and new settings are added to them with their default values.
+5. If you used a version from before 0.0.6, delete `ris_truesky.addon64`, `ris_battlemap.addon64` and `ris_engine.addon64` from the game folder.
+
+The game's own files are never changed: everything sits beside the game in its folder.
+
+## Troubleshooting
+
+- The RIS window does not appear: open `ReShade.log` in the game folder.
+  "Skipped loading add-on ... limited add-on functionality" means your ReShade is the standard build; replace it with the `dxgi.dll` from the download.
+- If your `ReShade.ini` sets `AddonPath` under `[ADDON]`, ReShade looks for add-ons there; put `ris.addon64` in that folder, or remove the line.
+- RR Turbo: its ReShade "Off" switch renames `dxgi.dll`, which switches RIS off too.
 
 ## Use
 
 - In game, press **Home** to open ReShade, then the **RIS** window.
 - The window has a section for each part: **Battlemap**, **Graphics Engine**, **TrueSky** and the core settings, with a search box at the top.
   If it opens floating, drag it into ReShade's main window to dock it.
-- Hold **Pause/Break** to compare with the game's own picture; the key can be changed on the core settings page.
+- Press **Pause/Break** to compare with the game's own picture, and press it again to go back; the key can be changed on the core settings page.
 - Every feature can be switched on and off live, during a battle.
 - Changes are saved to the `.ini` files by themselves, and edits made to the files are picked up while the game runs.
 
@@ -190,4 +205,5 @@ These options are disabled by default and can be enabled individually.
 
 ## Uninstall
 
-Delete `ris.addon64`, the `.ini` files and the `ris_battlemap` folder from the game folder.
+Delete `ris.addon64`, the `ris_*.ini` files and the `ris_battlemap` folder from the game folder.
+If you don't use ReShade for anything else, also delete `dxgi.dll`, `ReShade.ini`, `ReShade.log` and `ReShade_LICENSE.txt`.

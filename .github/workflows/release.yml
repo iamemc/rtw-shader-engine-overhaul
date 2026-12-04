@@ -6,6 +6,8 @@ name: Release
 on:
   push:
     branches: [main]
+    # a push that only changes the README or repo settings is not a release
+    paths-ignore: ['README.md', '.gitattributes', '.gitignore']
 
 permissions:
   contents: write
