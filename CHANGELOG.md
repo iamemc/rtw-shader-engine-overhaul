@@ -9,7 +9,10 @@ Versions are written `A.B.C.D-stage`.
 While the add-on is experimental the version is `0.0.C.D-alpha`.
 C goes up by 1 (and D returns to 0) when a release has any Added or Changed entry.
 Only D goes up when a release has only Fixed or Performance entries.
-Later stages, only when the developer says so: `0.1.0.0-beta.1` for the beta, `1.0.0.0-rc.1` for a release candidate, `1.0.0.0` with no label for the stable release.
+After three fix-only releases in a row, the third is `0.1.0.0-beta.1`: the beta starts by itself.
+The beta never falls back to alpha.
+In the beta each release adds 1 to the beta number, and a release with any Added or Changed entry also adds 1 to C (`0.1.C.0-beta.N`).
+Release candidates (`1.0.0.0-rc.1`, ...) and the stable `1.0.0.0` start only when the developer says so.
 
 ## 0.0.7.0-alpha (2026-12-04)
 
