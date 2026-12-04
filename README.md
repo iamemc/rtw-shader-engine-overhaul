@@ -161,8 +161,7 @@ These options are disabled by default and can be enabled individually.
 
 ## Requirements
 
-- Total War: ROME REMASTERED (DirectX 11).
-- Nothing else: the download includes ReShade's `dxgi.dll` (ReShade 6.8, the official build with full add-on support), so you don't need to install ReShade first.
+- Total War: ROME REMASTERED.
 
 ## Install
 
@@ -177,10 +176,6 @@ These options are disabled by default and can be enabled individually.
    | ReShade as `dxgi.dll` | Copy everything and replace `dxgi.dll`. Your ReShade presets and effects keep working. |
    | ReShade under another name (`d3d11.dll`, `dinput8.dll`, a ReShade manager) | Copy everything except `dxgi.dll`. Your ReShade must be 6.8 or later and the build with full add-on support, or the add-on does not load. |
 
-4. If Windows asks to replace the `ris_*.ini` files from an earlier version, keep your own: they hold your settings, and new settings are added to them with their default values.
-5. If you used a version from before 0.0.6, delete `ris_truesky.addon64`, `ris_battlemap.addon64` and `ris_engine.addon64` from the game folder.
-
-The game's own files are never changed: everything sits beside the game in its folder.
 
 ## Troubleshooting
 
